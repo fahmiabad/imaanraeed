@@ -2,7 +2,7 @@
 
 Run from the repo root:  python3 tools/build_site.py
 Download links for the books are NOT kept in this repo. They live only in the
-toyyibPay bills' return URLs, so nobody can find them by browsing GitHub.
+payment links' return addresses, so nobody can find them by browsing GitHub.
 """
 import html, json, pathlib
 
