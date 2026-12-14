@@ -195,7 +195,7 @@ def index():
 <section class="section"><div class="wrap">
   <h2>How buying works</h2>
   <ol class="steps">
-    <li><b>Tap Buy</b>Pay with online banking (FPX) on toyyibPay’s secure payment page.</li>
+    <li><b>Tap Buy</b>Pay with online banking (FPX) on a secure payment page.</li>
     <li><b>Get your download page</b>After paying, you go straight to the page with your book. Bookmark it to download again later.</li>
     <li><b>Read together</b>Download the PDF or EPUB, open it on your phone or tablet, and read it with your child.</li>
   </ol>
@@ -213,7 +213,7 @@ def index():
     <div><h3>Is there a printed book?</h3>
       <p>Not yet. For now these are ebooks only, so there is nothing to post. Follow <a href="https://instagram.com/{IG}">@{IG}</a> to hear if printed books come later.</p></div>
     <div><h3>Your details</h3>
-      <p>Your payment is handled by toyyibPay. We only use the details from your payment to help with your order.</p></div>
+      <p>Your payment goes through a secure payment gateway. We only use the details from your payment to help with your order.</p></div>
   </div>
 </div></section>
 
