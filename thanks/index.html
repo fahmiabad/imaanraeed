@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your download: Imaan &amp; Raeed Stories</title>
+<meta name="description" content="Your Imaan &amp; Raeed Stories download page.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Imaan &amp; Raeed Stories">
+<meta property="og:description" content="Your Imaan &amp; Raeed Stories download page.">
+<meta property="og:image" content="https://fahmiabad.github.io/imaanraeed/assets/og.jpg">
+<meta property="og:url" content="https://fahmiabad.github.io/imaanraeed/">
+<meta name="theme-color" content="#1D2B4F">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/andika-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="robots" content="noindex">
+</head>
+<body data-edition="imaan">
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="52" height="52">Imaan &amp; Raeed Stories</a>
+  <a class="top-link" href="https://instagram.com/imaanraeed">Instagram</a>
+</div></header>
+<main class="ty"><div class="wrap" id="app" aria-live="polite"></div></main>
+<footer class="foot"><div class="wrap">
+  <img src="../assets/logo.png" alt="" width="56" height="56">
+  <p>Stories by F.H. Abad. Text &copy; 2026 F.H. Abad. All rights reserved.<br>
+  Follow us on Instagram: <a href="https://instagram.com/imaanraeed">@imaanraeed</a></p>
+</div></footer>
+<script>
+(function () {
+  var P = {"imaan-1": {"edition": "imaan", "titles": ["Imaan’s Big First Day"], "covers": ["imaan-1"]}, "imaan-2": {"edition": "imaan", "titles": ["Imaan at the Canteen"], "covers": ["imaan-2"]}, "imaan-3": {"edition": "imaan", "titles": ["Imaan Needs the Toilet!"], "covers": ["imaan-3"]}, "imaan-set": {"edition": "imaan", "titles": ["Imaan’s Big First Day", "Imaan at the Canteen", "Imaan Needs the Toilet!"], "covers": ["imaan-1", "imaan-2", "imaan-3"]}, "raeed-1": {"edition": "raeed", "titles": ["Raeed’s Big First Day"], "covers": ["raeed-1"]}, "raeed-2": {"edition": "raeed", "titles": ["Raeed at the Canteen"], "covers": ["raeed-2"]}, "raeed-3": {"edition": "raeed", "titles": ["Raeed Needs the Toilet!"], "covers": ["raeed-3"]}, "raeed-set": {"edition": "raeed", "titles": ["Raeed’s Big First Day", "Raeed at the Canteen", "Raeed Needs the Toilet!"], "covers": ["raeed-1", "raeed-2", "raeed-3"]}};
+  var IG = "imaanraeed", EMAIL = "fahmibinabad@gmail.com";
+  var href = location.href;
+  function grab(name) { var m = href.match(new RegExp("[?&#]" + name + "=([^&#?]*)")); return m ? decodeURIComponent(m[1]) : ""; }
+  var pid = grab("p"), keys = grab("k").split("~").filter(function (k) { return /^[A-Za-z0-9_-]{20,}$/.test(k); });
+  var status = grab("status_id");
+  var prod = P[pid];
+  var app = document.getElementById("app");
+  if (prod) document.body.setAttribute("data-edition", prod.edition);
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function helpLine() {
+    var p = el("p", "ty-help");
+    p.innerHTML = 'Something not working? Message <a href="https://instagram.com/' + IG + '">@' + IG + '</a> on Instagram or email <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.';
+    return p;
+  }
+  if (status === "3") {
+    app.appendChild(el("h1", "", "Your payment didn’t go through"));
+    app.appendChild(el("p", "lede", "No book was bought. You can go back to the shop and try again."));
+    var back = el("a", "btn", "Back to the shop"); back.href = "../#" + (prod ? prod.edition : "books");
+    var row = el("div", "buy-row"); row.appendChild(back); app.appendChild(row);
+    app.appendChild(helpLine());
+    return;
+  }
+  if (!prod || !keys.length || keys.length !== prod.titles.length) {
+    app.appendChild(el("h1", "", "Your download appears here after you pay"));
+    app.appendChild(el("p", "lede", "If you’ve already paid and landed here without your book, send us your payment receipt and we’ll send it to you."));
+    app.appendChild(helpLine());
+    var shop = el("a", "btn", "Go to the shop"); shop.href = "../";
+    var r2 = el("div", "buy-row"); r2.appendChild(shop); app.appendChild(r2);
+    return;
+  }
+  var many = prod.titles.length > 1;
+  app.appendChild(el("h1", "", many ? "Your books are ready" : "Your book is ready"));
+  app.appendChild(el("p", "lede", "JazakAllahu khairan! Tap the button to open your download folder, then download the file you need."));
+  if (status === "2") app.appendChild(el("p", "ty-save", "Your bank is still confirming the payment, but you can download now."));
+  var list = el("div", "ty-books");
+  prod.titles.forEach(function (t, i) {
+    var card = el("div", "ty-book");
+    var img = el("img"); img.src = "../assets/covers/" + prod.covers[i] + ".jpg"; img.alt = ""; img.width = 84; img.height = 112;
+    var box = el("div"); box.appendChild(el("h2", "", t));
+    var a = el("a", "btn", "Open download folder");
+    a.href = "https://drive.google.com/drive/folders/" + keys[i]; a.target = "_blank"; a.rel = "noopener";
+    box.appendChild(a); card.appendChild(img); card.appendChild(box); list.appendChild(card);
+  });
+  app.appendChild(list);
+  var how = el("div", "ty-how");
+  how.appendChild(el("h2", "", "Which file should I download?"));
+  var ul = el("ul");
+  [["PDF: ", "opens on any phone, tablet or computer. Choose this if you’re not sure."],
+   ["EPUB: ", "for Apple Books on iPhone and iPad, or Google Play Books on Android."],
+   ["Kindle: ", "email the PDF to your Kindle address."],
+   ["In the folder, ", "tap a file, then tap the download arrow at the top."]].forEach(function (x) {
+    var li = el("li"); li.appendChild(el("b", "", x[0])); li.appendChild(document.createTextNode(x[1])); ul.appendChild(li);
+  });
+  how.appendChild(ul); app.appendChild(how);
+  app.appendChild(el("p", "ty-save", "Bookmark this page or copy its link, so you can download your " + (many ? "books" : "book") + " again later."));
+  app.appendChild(helpLine());
+})();
+</script>
+<noscript><p class="wrap">Please turn on JavaScript to see your download, or message @imaanraeed on Instagram.</p></noscript>
+</body>
+</html>
