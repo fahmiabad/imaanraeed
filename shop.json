@@ -6,40 +6,71 @@
   "price_single": "7.90",
   "price_set": "15.90",
   "editions": {
-    "imaan": {"name": "Imaan", "who": "for girls", "he": "she", "his": "her", "him": "her",
-              "accent": "#EE6A5F", "accent_dark": "#C94C42", "tint": "#FFF1EE"},
-    "raeed": {"name": "Raeed", "who": "for boys", "he": "he", "his": "his", "him": "him",
-              "accent": "#2F86D6", "accent_dark": "#1F67AC", "tint": "#EAF3FC"}
+    "imaan": {
+      "name": "Imaan",
+      "who": "for girls",
+      "he": "she",
+      "his": "her",
+      "him": "her",
+      "accent": "#EE6A5F",
+      "accent_dark": "#C94C42",
+      "tint": "#FFF1EE"
+    },
+    "raeed": {
+      "name": "Raeed",
+      "who": "for boys",
+      "he": "he",
+      "his": "his",
+      "him": "him",
+      "accent": "#2F86D6",
+      "accent_dark": "#1F67AC",
+      "tint": "#EAF3FC"
+    }
   },
   "books": [
-    {"number": 1,
-     "title": {"imaan": "Imaan’s Big First Day", "raeed": "Raeed’s Big First Day"},
-     "blurb": "{Name} starts Standard 1, and none of {his} kindie friends are in the class. After a nervous night and a brave morning, {he} finds a classmate who is even more scared, and helps.",
-     "dua_label": "Du’a before learning",
-     "dua_ar": "رَبِّ زِدْنِي عِلْمًا",
-     "dua_tr": "Rabbi zidni ‘ilma",
-     "dua_en": "My Lord, increase me in knowledge."},
-    {"number": 2,
-     "title": {"imaan": "Imaan at the Canteen", "raeed": "Raeed at the Canteen"},
-     "blurb": "Buying food alone for the first time: a long queue, coins to count and a price board to read. {Name} learns to wait {his} turn, say the du’a before eating, and share.",
-     "dua_label": "Du’a before eating",
-     "dua_ar": "اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ",
-     "dua_tr": "Allahumma barik lana fima razaqtana wa qina ‘adhaban-nar",
-     "dua_en": "O Allah, bless the food You have given us, and protect us from the punishment of the Fire."},
-    {"number": 3,
-     "title": {"imaan": "Imaan Needs the Toilet!", "raeed": "Raeed Needs the Toilet!"},
-     "blurb": "{Name} needs the toilet in the middle of story time, but is too shy to ask. Remembering Umi’s words, {he} puts up {his} hand, says the du’a, and goes in left foot first, out right foot first.",
-     "dua_label": "Du’a before entering the toilet",
-     "dua_ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
-     "dua_tr": "Allahumma inni a‘udhu bika minal khubuthi wal khaba’ith",
-     "dua_en": "O Allah, I seek Your protection from all evil and evil beings."}
+    {
+      "number": 1,
+      "title": {
+        "imaan": "Imaan’s Big First Day",
+        "raeed": "Raeed’s Big First Day"
+      },
+      "blurb": "{Name} starts Standard 1, and none of {his} kindie friends are in the class. After a nervous night and a brave morning, {he} finds a classmate who is even more scared, and helps.",
+      "dua_label": "Du’a before learning",
+      "dua_ar": "رَبِّ زِدْنِي عِلْمًا",
+      "dua_tr": "Rabbi zidni ‘ilma",
+      "dua_en": "My Lord, increase me in knowledge."
+    },
+    {
+      "number": 2,
+      "title": {
+        "imaan": "Imaan at the Canteen",
+        "raeed": "Raeed at the Canteen"
+      },
+      "blurb": "Buying food alone for the first time: a long queue, coins to count and a price board to read. {Name} learns to wait {his} turn, say the du’a before eating, and share.",
+      "dua_label": "Du’a before eating",
+      "dua_ar": "اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ",
+      "dua_tr": "Allahumma barik lana fima razaqtana wa qina ‘adhaban-nar",
+      "dua_en": "O Allah, bless the food You have given us, and protect us from the punishment of the Fire."
+    },
+    {
+      "number": 3,
+      "title": {
+        "imaan": "Imaan Needs the Toilet!",
+        "raeed": "Raeed Needs the Toilet!"
+      },
+      "blurb": "{Name} needs the toilet in the middle of story time, but is too shy to ask. Remembering Umi’s words, {he} puts up {his} hand, says the du’a, and goes in left foot first, out right foot first.",
+      "dua_label": "Du’a before entering the toilet",
+      "dua_ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+      "dua_tr": "Allahumma inni a‘udhu bika minal khubuthi wal khaba’ith",
+      "dua_en": "O Allah, I seek Your protection from all evil and evil beings."
+    }
   ],
   "buy_links": {
     "_note": "Paste each payment link here. Empty = the button shows 'Coming soon'.",
-    "imaan-1": "",
-    "imaan-2": "",
-    "imaan-3": "",
-    "imaan-set": "",
+    "imaan-1": "https://toyyibpay.com/Imaan-Big-First-Day",
+    "imaan-2": "https://toyyibpay.com/Imaan-at-the-Canteen",
+    "imaan-3": "https://toyyibpay.com/Imaan-Needs-the-Toilet",
+    "imaan-set": "https://toyyibpay.com/Imaan-Set-of-3-Books",
     "raeed-1": "",
     "raeed-2": "",
     "raeed-3": "",
