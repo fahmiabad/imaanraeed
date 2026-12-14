@@ -23,7 +23,7 @@ def fill(text, ed):
 
 def buy(pid, label):
     link = S["buy_links"].get(pid, "").strip()
-    if link:
+    if link and S.get("shop_open", False):
         return f'<a class="btn" href="{esc(link)}">{label}</a>'
     return '<span class="btn soon" aria-disabled="true">Coming soon</span>'
 

@@ -72,8 +72,10 @@
     "imaan-3": "https://toyyibpay.com/Imaan-Needs-the-Toilet",
     "imaan-set": "https://toyyibpay.com/Imaan-Set-of-3-Books",
     "raeed-1": "https://toyyibpay.com/Raeed-Big-First-Day",
-    "raeed-2": "",
+    "raeed-2": "https://toyyibpay.com/Raeed-at-the-Canteen",
     "raeed-3": "https://toyyibpay.com/Raeed-Needs-the-Toilet",
     "raeed-set": "https://toyyibpay.com/Raeed-Set-of-3-Books"
-  }
+  },
+  "shop_open": false,
+  "_shop_open_note": "Set shop_open to true to switch on all Buy buttons."
 }
