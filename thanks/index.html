@@ -65,6 +65,9 @@
   var many = prod.titles.length > 1;
   app.appendChild(el("h1", "", many ? "Your books are ready" : "Your book is ready"));
   app.appendChild(el("p", "lede", "JazakAllahu khairan! Tap the button to open your download folder, then download the file you need."));
+  var fol = el("p", "ty-help");
+  fol.innerHTML = 'Thank you for supporting Imaan &amp; Raeed Stories. Follow <a href="https://instagram.com/' + IG + '">@' + IG + '</a> on Instagram to be the first to hear about our next series.';
+  app.appendChild(fol);
   if (status === "2") app.appendChild(el("p", "ty-save", "Your bank is still confirming the payment, but you can download now."));
   var list = el("div", "ty-books");
   prod.titles.forEach(function (t, i) {
