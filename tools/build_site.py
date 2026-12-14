@@ -132,7 +132,7 @@ def index():
       <p class="dua-tr">{esc(b['dua_tr'])}</p>
       <p class="dua-en">{esc(b['dua_en'])}</p>
     </div>
-    <div class="buy-row"><span class="price">RM{ps}</span>{buy(pid, 'Buy this book')}</div>
+    <div class="buy-row"><span class="price">RM{ps}</span><span class="price-note">Ebook download<br>PDF and EPUB</span>{buy(pid, 'Buy the ebook')}</div>
   </div>
 </article>""")
     sets = []
@@ -142,13 +142,13 @@ def index():
         sets.append(f"""<div class="set ed-{ed}" id="{ed}-set">
   <div class="set-covers" aria-hidden="true">{covers}</div>
   <div>
-    <h3>All three {n} books</h3>
-    <p>Big First Day, At the Canteen and Needs the Toilet together, for RM{pset} instead of RM{separate}.</p>
-    <div class="buy-row"><span class="price">RM{pset}</span>{buy(f'{ed}-set', 'Buy all three')}</div>
+    <h3>All three {n} ebooks</h3>
+    <p>The whole starting-school set: Big First Day, At the Canteen and Needs the Toilet, for RM{pset} instead of RM{separate}. Three ebook downloads, no printed books.</p>
+    <div class="buy-row"><span class="price">RM{pset}</span>{buy(f'{ed}-set', 'Buy all three ebooks')}</div>
   </div>
 </div>""")
-    desc = "Read-along Islamic picture ebooks for Standard 1. Each story follows one school moment and teaches one du’a. PDF and EPUB, pay by online banking."
-    return f"""{head('Imaan & Raeed Stories: read-along picture ebooks for Standard 1', desc, '')}
+    desc = "Read-along Islamic picture ebooks for young children. Each story follows one everyday moment and teaches one du’a. Ebooks only: a PDF and EPUB download, paid by online banking."
+    return f"""{head('Imaan & Raeed Stories: read-along picture ebooks for young children', desc, '')}
 <body data-edition="imaan">
 {PICK_SCRIPT}
 <a class="visually-hidden" href="#books">Skip to the books</a>
@@ -156,8 +156,9 @@ def index():
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1>Read-along stories for your child’s first year at school</h1>
-      <p class="lede">Picture ebooks for Standard 1. Each story follows one everyday school moment and teaches one du’a, with questions to talk about together at the end.</p>
+      <h1>Read-along stories for young children</h1>
+      <p class="lede">Islamic picture ebooks for parents to read with their child. Each story follows one everyday moment, teaches one du’a, and ends with questions to talk about together.</p>
+      <p class="ebook-note"><b>Ebooks only.</b> You download each book and read it on a phone, tablet or computer. There are no printed books yet, and nothing is sent by post.</p>
       <div class="picker" role="group" aria-labelledby="pick-q">
         <p class="picker-q" id="pick-q">Choose your child’s edition</p>
         <div class="picker-btns">
@@ -173,8 +174,8 @@ def index():
 </section>
 
 <section class="section" id="books"><div class="wrap">
-  <h2>The books</h2>
-  <p class="section-intro">Each ebook has 19 full-colour pages. You get both a PDF and an EPUB of every book you buy.</p>
+  <h2>First set: starting school</h2>
+  <p class="section-intro">Three stories for children who are new to school. Each ebook has 19 full-colour pages, and you get both a PDF and an EPUB of every book you buy.</p>
   <div class="books">
 {chr(10).join(books)}
   </div>
@@ -184,8 +185,8 @@ def index():
 <section class="section get"><div class="wrap">
   <h2>What you get</h2>
   <ul class="get-list">
-    <li><b>A PDF and an EPUB</b>The PDF opens on any phone, tablet or computer. The EPUB opens in Apple Books and Google Play Books, and the words stay sharp when you zoom in.</li>
-    <li><b>Made to read aloud</b>Short pages for a parent to read while your child follows the pictures. Written for children of about seven.</li>
+    <li><b>Ebooks, not printed books</b>Each book is a download: a PDF that opens on any phone, tablet or computer, and an EPUB for Apple Books and Google Play Books. Nothing is posted to you.</li>
+    <li><b>Made to read aloud</b>Short pages for a parent to read while your child follows the pictures.</li>
     <li><b>A page for talking together</b>Every book ends with three questions to ask your child, and the du’a in Arabic, transliteration and meaning.</li>
     <li><b>Reading on Kindle</b>Send the PDF to your Kindle. The EPUB is made for Apple Books and Google Play Books, and doesn’t display properly on Kindle.</li>
   </ul>
@@ -209,6 +210,8 @@ def index():
       <p>Try the PDF first: it opens on every device. If it still won’t open, message us and we’ll help.</p></div>
     <div><h3>Refunds</h3>
       <p>These are digital books, so we can’t take them back once downloaded. If you bought the wrong edition, message us and we’ll swap it.</p></div>
+    <div><h3>Is there a printed book?</h3>
+      <p>Not yet. For now these are ebooks only, so there is nothing to post. Follow <a href="https://instagram.com/{IG}">@{IG}</a> to hear if printed books come later.</p></div>
     <div><h3>Your details</h3>
       <p>Your payment is handled by toyyibPay. We only use the details from your payment to help with your order.</p></div>
   </div>
