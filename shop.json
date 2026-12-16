@@ -76,6 +76,6 @@
     "raeed-3": "https://toyyibpay.com/Raeed-Needs-the-Toilet",
     "raeed-set": "https://toyyibpay.com/Raeed-Set-of-3-Books"
   },
-  "shop_open": false,
+  "shop_open": true,
   "_shop_open_note": "Set shop_open to true to switch on all Buy buttons."
 }
