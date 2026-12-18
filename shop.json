@@ -78,5 +78,6 @@
   },
   "shop_open": true,
   "_shop_open_note": "Set shop_open to true to switch on all Buy buttons.",
-  "pay_notice": true
+  "pay_notice": true,
+  "whatsapp": "60139008635"
 }

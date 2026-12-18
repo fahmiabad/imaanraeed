@@ -1,3 +1,4 @@
+from urllib.parse import quote
 """Builds index.html and thanks/index.html from shop.json.
 
 Run from the repo root:  python3 tools/build_site.py
@@ -24,9 +25,11 @@ def fill(text, ed):
 def notice():
     if not S.get("pay_notice"):
         return ""
-    return (f'<p class="pay-note">⚠️ Online payment is down for now. To buy, message '
-            f'<a href="https://instagram.com/{S["instagram"]}">@{S["instagram"]}</a> on Instagram or email '
-            f'<a href="mailto:{S["email"]}">{S["email"]}</a>, and we’ll sort it out for you.</p>')
+    wa = S.get("whatsapp")
+    walink = (f'<a href="https://wa.me/{wa}?text=' + quote("Salam, I'd like to buy the Imaan & Raeed Stories ebook: ") +
+              f'">WhatsApp us</a> or ') if wa else ""
+    return (f'<p class="pay-note">⚠️ Online payment is down for now. To buy, {walink}message '
+            f'<a href="https://instagram.com/{S["instagram"]}">@{S["instagram"]}</a> on Instagram, and we’ll sort it out for you.</p>')
 
 def buy(pid, label):
     link = S["buy_links"].get(pid, "").strip()
