@@ -21,6 +21,13 @@ def fill(text, ed):
             .replace("{his}", e["his"]).replace("{him}", e["him"]))
 
 
+def notice():
+    if not S.get("pay_notice"):
+        return ""
+    return (f'<p class="pay-note">⚠️ Online payment is down for now. To buy, message '
+            f'<a href="https://instagram.com/{S["instagram"]}">@{S["instagram"]}</a> on Instagram or email '
+            f'<a href="mailto:{S["email"]}">{S["email"]}</a>, and we’ll sort it out for you.</p>')
+
 def buy(pid, label):
     link = S["buy_links"].get(pid, "").strip()
     if link and S.get("shop_open", False):
@@ -132,7 +139,7 @@ def index():
       <p class="dua-tr">{esc(b['dua_tr'])}</p>
       <p class="dua-en">{esc(b['dua_en'])}</p>
     </div>
-    <div class="buy-row"><span class="price">RM{ps}</span><span class="price-note">Ebook download<br>PDF and EPUB</span>{buy(pid, 'Buy the ebook')}</div>
+    <div class="buy-row"><span class="price">RM{ps}</span><span class="price-note">Ebook download<br>PDF and EPUB</span>{buy(pid, 'Buy the ebook')}</div>{notice()}
   </div>
 </article>""")
     sets = []
@@ -144,7 +151,7 @@ def index():
   <div>
     <h3>All three {n} ebooks</h3>
     <p>The whole starting-school set: Big First Day, At the Canteen and Needs the Toilet, for RM{pset} instead of RM{separate}. Three ebook downloads, no printed books.</p>
-    <div class="buy-row"><span class="price">RM{pset}</span>{buy(f'{ed}-set', 'Buy all three ebooks')}</div>
+    <div class="buy-row"><span class="price">RM{pset}</span>{buy(f'{ed}-set', 'Buy all three ebooks')}</div>{notice()}
   </div>
 </div>""")
     desc = "Read-along Islamic picture ebooks for young children. Each story follows one everyday moment and teaches one du’a. Ebooks only: a PDF and EPUB download, paid by online banking."
