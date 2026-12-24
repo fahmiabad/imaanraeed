@@ -111,11 +111,40 @@ def header(rel):
 
 
 def footer(rel):
+    B = S["business"]
+    wa = S.get("whatsapp", "")
+    wa_txt = f"+{wa[:2]} {wa[2:4]}-{wa[4:7]} {wa[7:]}" if wa else ""
+    pol = "".join(f'<a href="{rel}policies/{slug}/">{name}</a>' for slug, name in POLICY_LINKS)
     return f"""<footer class="foot"><div class="wrap">
   <img src="{rel}assets/logo.png" alt="" width="56" height="56">
-  <p>Stories by {esc(S['author'])}. Text &copy; 2026 {esc(S['author'])}. All rights reserved.<br>
-  Follow us on Instagram: <a href="https://instagram.com/{IG}">@{IG}</a></p>
+  <div class="foot-text">
+  <p><b>{esc(B['name'])}</b><br>SSM: <span class="nw">{esc(B['reg_no'])}</span><br>{esc(B['address'])}</p>
+  <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a><br>{f'WhatsApp <a href="https://wa.me/{wa}">{wa_txt}</a><br>' if wa else ''}Instagram <a href="https://instagram.com/{IG}">@{IG}</a></p>
+  <p class="foot-links">{pol}</p>
+  <p class="foot-small">Stories by {esc(S['author'])}. Text &copy; 2026 {esc(S['author'])}. All rights reserved.</p>
+  </div>
 </div></footer>"""
+
+
+POLICY_LINKS = [("terms", "Terms of Sale"), ("refund", "Refund Policy"), ("delivery", "Delivery Policy"), ("privacy", "Privacy Policy")]
+
+
+def policy_page(slug, title, body):
+    B = S["business"]
+    rel = "../../"
+    return f"""{head(title + ': Imaan & Raeed Stories', title + ' for Imaan & Raeed Stories ebooks.', rel)}
+<body data-edition="imaan">
+{header(rel)}
+<main class="policy"><div class="wrap">
+<p class="policy-back"><a href="{rel}">&larr; Back to the shop</a></p>
+<h1>{esc(title)}</h1>
+<p class="policy-meta">{esc(B['name'])} ({esc(B['reg_no'])}) · Last updated 24 December 2026</p>
+{body}
+</div></main>
+{footer(rel)}
+</body>
+</html>
+"""
 
 
 def index():
@@ -219,7 +248,7 @@ def index():
     <div><h3>File won’t open?</h3>
       <p>Try the PDF first: it opens on every device. If it still won’t open, message us and we’ll help.</p></div>
     <div><h3>Refunds</h3>
-      <p>These are digital books, so we can’t take them back once downloaded. If you bought the wrong edition, message us and we’ll swap it.</p></div>
+      <p>These are digital books, so we can’t take them back once downloaded. If you bought the wrong edition, message us and we’ll swap it. <a href="policies/refund/">Read the refund policy</a>.</p></div>
     <div><h3>Is there a printed book?</h3>
       <p>Not yet. For now these are ebooks only, so there is nothing to post. Follow <a href="https://instagram.com/{IG}">@{IG}</a> to hear if printed books come later.</p></div>
     <div><h3>Your details</h3>
@@ -318,4 +347,8 @@ def thanks():
 (ROOT / "index.html").write_text(index(), encoding="utf-8")
 (ROOT / "thanks").mkdir(exist_ok=True)
 (ROOT / "thanks" / "index.html").write_text(thanks(), encoding="utf-8")
-print("Built index.html and thanks/index.html")
+from policies_text import POLICIES
+for slug, title, body in POLICIES(S):
+    (ROOT / "policies" / slug).mkdir(parents=True, exist_ok=True)
+    (ROOT / "policies" / slug / "index.html").write_text(policy_page(slug, title, body), encoding="utf-8")
+print("Built index.html, thanks/index.html and", len(POLICIES(S)), "policy pages")

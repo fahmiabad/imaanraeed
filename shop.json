@@ -79,5 +79,10 @@
   "shop_open": true,
   "_shop_open_note": "Set shop_open to true to switch on all Buy buttons.",
   "pay_notice": true,
-  "whatsapp": "60139008635"
+  "whatsapp": "60139008635",
+  "business": {
+    "name": "IMAAN & RAEED STORIES SHOP",
+    "reg_no": "202603339037 (CA0432920-K)",
+    "address": "Shah Alam, Selangor, Malaysia"
+  }
 }

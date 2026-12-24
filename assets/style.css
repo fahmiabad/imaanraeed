@@ -180,3 +180,20 @@ body[data-edition="imaan"] .ed-raeed, body[data-edition="raeed"] .ed-imaan { dis
 
 .pay-note{margin:.6rem 0 0;padding:.55rem .8rem;border-radius:10px;background:#FFF4D6;border:1px solid #F0C866;color:#5a4400;font-size:.9rem;line-height:1.4}
 .pay-note a{color:inherit;font-weight:600}
+
+.foot-text { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
+.foot-text p { margin: 0 0 .5rem; }
+.foot-links a { margin-right: 1rem; white-space: nowrap; }
+.foot-small { font-size: .88rem !important; opacity: .75 !important; }
+.policy { padding: 28px 0 56px; }
+.policy .wrap { max-width: 760px; }
+.policy h1 { font-family: Fredoka, sans-serif; color: var(--navy); font-size: 2rem; margin: .4rem 0 .3rem; }
+.policy h2 { font-family: Fredoka, sans-serif; color: var(--navy); font-size: 1.25rem; margin: 1.6rem 0 .4rem; }
+.policy p, .policy li { line-height: 1.6; }
+.policy ul { padding-left: 1.2rem; }
+.policy li { margin-bottom: .5rem; }
+.policy-meta { opacity: .7; font-size: .95rem; }
+.policy-back a { font-weight: 600; }
+
+.nw { white-space: nowrap; }
+.foot .wrap { align-items: flex-start; }
