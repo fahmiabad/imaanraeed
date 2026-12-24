@@ -186,7 +186,7 @@ def index():
     <div class="buy-row"><span class="price">RM{pset}</span>{buy(f'{ed}-set', 'Buy all three ebooks')}</div>{notice()}
   </div>
 </div>""")
-    desc = "Read-along Islamic picture ebooks for young children. Each story follows one everyday moment and teaches one du’a. Ebooks only: a PDF and EPUB download, paid by online banking."
+    desc = "Read-along Islamic picture ebooks for young children. Each story follows one everyday moment and teaches one du’a. Ebooks only: a PDF and EPUB download, paid by online banking, DuitNow QR or card."
     return f"""{head('Imaan & Raeed Stories: read-along picture ebooks for young children', desc, '')}
 <body data-edition="imaan">
 {PICK_SCRIPT}
@@ -234,7 +234,7 @@ def index():
 <section class="section"><div class="wrap">
   <h2>How buying works</h2>
   <ol class="steps">
-    <li><b>Tap Buy</b>Pay with online banking (FPX) on a secure payment page.</li>
+    <li><b>Tap Buy</b>Pay on a secure payment page with online banking (FPX), DuitNow QR or card.</li>
     <li><b>Get your download page</b>After paying, you go straight to the page with your book. Bookmark it to download again later.</li>
     <li><b>Read together</b>Download the PDF or EPUB, open it on your phone or tablet, and read it with your child.</li>
   </ol>

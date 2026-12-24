@@ -66,19 +66,19 @@
     }
   ],
   "buy_links": {
-    "_note": "Paste each payment link here. Empty = the button shows 'Coming soon'.",
-    "imaan-1": "https://toyyibpay.com/Imaan-Big-First-Day",
-    "imaan-2": "https://toyyibpay.com/Imaan-at-the-Canteen",
-    "imaan-3": "https://toyyibpay.com/Imaan-Needs-the-Toilet",
-    "imaan-set": "https://toyyibpay.com/Imaan-Set-of-3-Books",
-    "raeed-1": "https://toyyibpay.com/Raeed-Big-First-Day",
-    "raeed-2": "https://toyyibpay.com/Raeed-at-the-Canteen",
-    "raeed-3": "https://toyyibpay.com/Raeed-Needs-the-Toilet",
-    "raeed-set": "https://toyyibpay.com/Raeed-Set-of-3-Books"
+    "_note": "CHIP Collect payment links (since 24 Dec 2026). Each link's success redirect goes to that product's download page; the download addresses are kept only in CHIP.",
+    "imaan-1": "https://pay.chip-in.asia/imaanbigfirstday",
+    "imaan-2": "https://pay.chip-in.asia/imaanatthecanteen",
+    "imaan-3": "https://pay.chip-in.asia/imaanneedsthetoilet",
+    "imaan-set": "https://pay.chip-in.asia/imaansetof3",
+    "raeed-1": "https://pay.chip-in.asia/raeedbigfirstday",
+    "raeed-2": "https://pay.chip-in.asia/raeedatthecanteen",
+    "raeed-3": "https://pay.chip-in.asia/raeedneedsthetoilet",
+    "raeed-set": "https://pay.chip-in.asia/raeedsetof3"
   },
-  "shop_open": true,
+  "shop_open": false,
   "_shop_open_note": "Set shop_open to true to switch on all Buy buttons.",
-  "pay_notice": true,
+  "pay_notice": false,
   "whatsapp": "60139008635",
   "business": {
     "name": "IMAAN & RAEED STORIES SHOP",
