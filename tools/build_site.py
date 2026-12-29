@@ -9,6 +9,12 @@ import html, json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 S = json.loads((ROOT / "shop.json").read_text(encoding="utf-8"))
+if S.get("gateway") and S.get("gateways"):
+    _g = S["gateways"][S["gateway"]]
+    S["buy_links"] = dict(_g["links"])
+    PAY_METHODS = _g["methods"]
+else:
+    PAY_METHODS = "online banking (FPX)"
 E = S["editions"]
 ORDER = ["imaan", "raeed"]
 IG = S["instagram"]
@@ -188,7 +194,7 @@ def index():
     <div class="buy-row"><span class="price">RM{pset}</span>{buy(f'{ed}-set', 'Buy all three ebooks')}</div>{notice()}
   </div>
 </div>""")
-    desc = "Read-along Islamic picture ebooks for young children. Each story follows one everyday moment and teaches one du’a. Ebooks only: a PDF and EPUB download, paid by online banking, DuitNow QR or card."
+    desc = "Read-along Islamic picture ebooks for young children. Each story follows one everyday moment and teaches one du’a. Ebooks only: a PDF and EPUB download, paid by online banking."
     return f"""{head('Imaan & Raeed Stories: read-along picture ebooks for young children', desc, '')}
 <body data-edition="imaan">
 {PICK_SCRIPT}
@@ -236,7 +242,7 @@ def index():
 <section class="section"><div class="wrap">
   <h2>How buying works</h2>
   <ol class="steps">
-    <li><b>Tap Buy</b>Pay on a secure payment page with online banking (FPX), DuitNow QR or card.</li>
+    <li><b>Tap Buy</b>Pay on a secure payment page with {PAY_METHODS}.</li>
     <li><b>Get your download page</b>After paying, you go straight to the page with your book. Bookmark it to download again later.</li>
     <li><b>Read together</b>Download the PDF or EPUB, open it on your phone or tablet, and read it with your child.</li>
   </ol>
