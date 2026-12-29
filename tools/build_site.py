@@ -104,7 +104,9 @@ def head(title, desc, rel, extra=""):
 
 
 def header(rel):
-    return f"""<header class="top"><div class="wrap">
+    B = S["business"]
+    return f"""<div class="company-bar"><div class="wrap">{esc(B['name'])} <span class="nw">(SSM: {esc(B['reg_no'])})</span></div></div>
+<header class="top"><div class="wrap">
   <a class="brand" href="{rel or './'}"><img src="{rel}assets/logo.png" alt="" width="52" height="52">Imaan &amp; Raeed Stories</a>
   <a class="top-link" href="https://instagram.com/{IG}">Instagram</a>
 </div></header>"""
@@ -254,6 +256,16 @@ def index():
     <div><h3>Your details</h3>
       <p>Your payment goes through a secure payment gateway. We only use the details from your payment to help with your order.</p></div>
   </div>
+</div></section>
+<section class="section company" id="company"><div class="wrap">
+  <h2>Company info</h2>
+  <dl class="company-info">
+    <dt>Registered business name</dt><dd>{esc(S['business']['name'])}</dd>
+    <dt>SSM registration number</dt><dd>{esc(S['business']['reg_no'])}</dd>
+    <dt>Location</dt><dd>{esc(S['business']['address'])}</dd>
+    <dt>Contact</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a>{f' · WhatsApp <a href="https://wa.me/' + S['whatsapp'] + '">+' + S['whatsapp'][:2] + ' ' + S['whatsapp'][2:4] + '-' + S['whatsapp'][4:7] + ' ' + S['whatsapp'][7:] + '</a>' if S.get('whatsapp') else ''}</dd>
+  </dl>
+  <p class="company-pol"><a href="policies/terms/">Terms of Sale</a> · <a href="policies/refund/">Refund Policy</a> · <a href="policies/delivery/">Delivery Policy</a> · <a href="policies/privacy/">Privacy Policy</a></p>
 </div></section>
 
 {footer('')}
