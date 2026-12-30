@@ -200,10 +200,6 @@ body[data-edition="imaan"] .ed-raeed, body[data-edition="raeed"] .ed-imaan { dis
 
 .company-bar { background: var(--navy); color: #fff; font-size: .82rem; text-align: center; }
 .company-bar .wrap { padding-top: 5px; padding-bottom: 5px; }
-.company-info { display: grid; grid-template-columns: max-content 1fr; gap: .45rem 1.2rem; margin: .8rem 0 1rem; }
-.company-info dt { font-weight: 700; color: var(--navy); }
-.company-info dd { margin: 0; }
-@media (max-width: 560px) { .company-info { grid-template-columns: 1fr; gap: .1rem; } .company-info dd { margin-bottom: .6rem; } }
 
 /* Coming soon: next set preview (no buying) */
 .soon { background: var(--tint); }

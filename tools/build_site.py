@@ -123,7 +123,7 @@ def footer(rel):
     wa = S.get("whatsapp", "")
     wa_txt = f"+{wa[:2]} {wa[2:4]}-{wa[4:7]} {wa[7:]}" if wa else ""
     pol = "".join(f'<a href="{rel}policies/{slug}/">{name}</a>' for slug, name in POLICY_LINKS)
-    return f"""<footer class="foot"><div class="wrap">
+    return f"""<footer class="foot" id="company"><div class="wrap">
   <img src="{rel}assets/logo.png" alt="" width="56" height="56">
   <div class="foot-text">
   <p><b>{esc(B['name'])}</b><br>SSM: <span class="nw">{esc(B['reg_no'])}</span><br>{esc(B['address'])}</p>
@@ -289,17 +289,6 @@ def index():
       <p>Your payment goes through a secure payment gateway. We only use the details from your payment to help with your order.</p></div>
   </div>
 </div></section>
-<section class="section company" id="company"><div class="wrap">
-  <h2>Company info</h2>
-  <dl class="company-info">
-    <dt>Registered business name</dt><dd>{esc(S['business']['name'])}</dd>
-    <dt>SSM registration number</dt><dd>{esc(S['business']['reg_no'])}</dd>
-    <dt>Location</dt><dd>{esc(S['business']['address'])}</dd>
-    <dt>Contact</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a>{f' · WhatsApp <a href="https://wa.me/' + S['whatsapp'] + '">+' + S['whatsapp'][:2] + ' ' + S['whatsapp'][2:4] + '-' + S['whatsapp'][4:7] + ' ' + S['whatsapp'][7:] + '</a>' if S.get('whatsapp') else ''}</dd>
-  </dl>
-  <p class="company-pol"><a href="policies/terms/">Terms of Sale</a> · <a href="policies/refund/">Refund Policy</a> · <a href="policies/delivery/">Delivery Policy</a> · <a href="policies/privacy/">Privacy Policy</a></p>
-</div></section>
-
 {footer('')}
 {TOGGLE_SCRIPT}
 </body>
