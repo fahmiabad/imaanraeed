@@ -1,4 +1,3 @@
-from urllib.parse import quote
 """Builds index.html and thanks/index.html from shop.json.
 
 Run from the repo root:  python3 tools/build_site.py
@@ -6,6 +5,7 @@ Download links for the books are NOT kept in this repo. They live only in the
 payment links' return addresses, so nobody can find them by browsing GitHub.
 """
 import html, json, pathlib
+from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 S = json.loads((ROOT / "shop.json").read_text(encoding="utf-8"))
@@ -194,6 +194,32 @@ def index():
     <div class="buy-row"><span class="price">RM{pset}</span>{buy(f'{ed}-set', 'Buy all three ebooks')}</div>{notice()}
   </div>
 </div>""")
+    U = S.get("upcoming")
+    soon = ""
+    if U:
+        cards = []
+        for ed in ORDER:
+            for b in U["books"]:
+                t = b["title"][ed]
+                cards.append(f"""<article class="soon-book ed-{ed}">
+  <img src="assets/covers/{ed}-{b['number']}.jpg" alt="Cover of {esc(t)}" width="600" height="800" loading="lazy">
+  <span class="book-num">Book {b['number']}</span>
+  <h3>{esc(t)}</h3>
+  <p>{esc(fill(b['blurb'], ed))}</p>
+  <p class="soon-dua">{esc(b['dua_label'])}</p>
+</article>""")
+        intros = "".join(f'<p class="section-intro ed-{ed}">{esc(fill(U["intro"], ed))}</p>' for ed in ORDER)
+        soon = f"""
+<section class="section soon" id="coming-soon"><div class="wrap">
+  <h2>{esc(U['title'])}</h2>
+  {intros}
+  <p class="soon-when">{esc(U['when'])}. Not on sale yet.</p>
+  <div class="soon-books">
+{chr(10).join(cards)}
+  </div>
+  <p class="soon-follow">Want to know when they’re out? Follow <a href="https://instagram.com/{IG}">@{IG}</a> on Instagram or <a href="https://wa.me/{S['whatsapp']}?text={quote('Assalamualaikum, please tell me when the Ramadan & Raya books are out.')}">WhatsApp us</a>.</p>
+</div></section>
+"""
     desc = "Read-along Islamic picture ebooks for young children. Each story follows one everyday moment and teaches one du’a. Ebooks only: a PDF and EPUB download, paid by online banking."
     return f"""{head('Imaan & Raeed Stories: read-along picture ebooks for young children', desc, '')}
 <body data-edition="imaan">
@@ -228,7 +254,7 @@ def index():
   </div>
 {chr(10).join(sets)}
 </div></section>
-
+{soon}
 <section class="section get"><div class="wrap">
   <h2>What you get</h2>
   <ul class="get-list">

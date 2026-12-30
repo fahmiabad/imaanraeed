@@ -113,5 +113,39 @@
       "methods": "online banking (FPX), DuitNow QR or card"
     }
   },
-  "gateway": "toyyibpay"
+  "gateway": "toyyibpay",
+  "upcoming": {
+    "title": "Coming soon: Ramadan & Raya",
+    "when": "Launching before Ramadan, InsyaAllah",
+    "intro": "Our second set follows {Name} through {his} first Ramadan, from the first sahur to Raya morning. Each book teaches one du’a, like the first set.",
+    "books": [
+      {
+        "number": 4,
+        "title": {
+          "imaan": "Imaan’s First Puasa",
+          "raeed": "Raeed’s First Puasa"
+        },
+        "blurb": "{Name} wants to fast all day, just like Abah. There is a sleepy sahur, a forgotten drink and a biscuit jar nobody is watching, then the first sweet date at Maghrib.",
+        "dua_label": "Du’a when breaking the fast"
+      },
+      {
+        "number": 5,
+        "title": {
+          "imaan": "Imaan’s Ramadan Coin Jar",
+          "raeed": "Raeed’s Ramadan Coin Jar"
+        },
+        "blurb": "A jam jar becomes {Name}’s sadaqah jar. Coin by coin, {he} learns that small giving counts, and finds a neighbour who shouldn’t eat alone.",
+        "dua_label": "Du’a for Allah to accept our giving"
+      },
+      {
+        "number": 6,
+        "title": {
+          "imaan": "Imaan’s Raya Morning",
+          "raeed": "Raeed’s Raya Morning"
+        },
+        "blurb": "New baju, dates before the prayer and duit raya from Tok Wan. But first {Name} has something hard to say, because maaf zahir batin means telling the truth.",
+        "dua_label": "Du’a for our parents"
+      }
+    ]
+  }
 }

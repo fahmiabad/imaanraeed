@@ -204,3 +204,17 @@ body[data-edition="imaan"] .ed-raeed, body[data-edition="raeed"] .ed-imaan { dis
 .company-info dt { font-weight: 700; color: var(--navy); }
 .company-info dd { margin: 0; }
 @media (max-width: 560px) { .company-info { grid-template-columns: 1fr; gap: .1rem; } .company-info dd { margin-bottom: .6rem; } }
+
+/* Coming soon: next set preview (no buying) */
+.soon { background: var(--tint); }
+.soon-when { margin-top: 10px; font: 600 1.05rem/1.3 "Fredoka", sans-serif; color: var(--accent-dark); }
+.soon-books { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.soon-book img { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 24px -12px rgba(29,43,79,.5); margin-bottom: 14px; }
+.soon-book h3 { font-size: 1.35rem; margin-top: 8px; }
+.soon-book p { margin-top: 6px; }
+.soon-dua { font-size: .95rem; color: var(--accent-dark); font-weight: 600; }
+.soon-follow { margin-top: 30px; }
+@media (max-width: 760px) {
+  .soon-books { grid-template-columns: 1fr; gap: 36px; }
+  .soon-book img { width: 180px; }
+}
