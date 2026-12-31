@@ -157,7 +157,7 @@ def policy_page(slug, title, body):
 <main class="policy"><div class="wrap">
 <p class="policy-back"><a href="{rel}">&larr; Back to the shop</a></p>
 <h1>{esc(title)}</h1>
-<p class="policy-meta">{esc(B['name'])} ({esc(B['reg_no'])}) · Last updated 24 December 2026</p>
+<p class="policy-meta">{esc(B['name'])} ({esc(B['reg_no'])}) · Last updated {'31' if slug == 'delivery' else '24'} December 2026</p>
 {body}
 </div></main>
 {footer(rel)}
