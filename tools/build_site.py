@@ -19,6 +19,17 @@ E = S["editions"]
 ORDER = ["imaan", "raeed"]
 IG = S["instagram"]
 EMAIL = S["email"]
+# toyyibPay can't send buyers to the download page, so it emails the links. CHIP opens the page.
+_wa = S["whatsapp"]
+_wa_link = f'<a href="https://wa.me/{_wa}">WhatsApp us at +{_wa[:2]} {_wa[2:4]}-{_wa[4:7]} {_wa[7:]}</a>'
+if S.get("gateway") == "toyyibpay":
+    STEP_GET = ("<b>Check your email</b>After paying, check your email for your download link. It comes from toyyibPay "
+                "(no-reply@toyyibpay.com). If you don’t see it within a few minutes, look in your spam or junk folder, "
+                f"or {_wa_link}.")
+    HELP_GET = "Check your spam or junk folder for an email from no-reply@toyyibpay.com. If it isn’t there, send"
+else:
+    STEP_GET = "<b>Get your download page</b>After paying, you go straight to the page with your book. Bookmark it to download again later."
+    HELP_GET = "If the download page didn’t open after you paid, send"
 esc = lambda t: html.escape(t, quote=True)
 
 
@@ -269,7 +280,7 @@ def index():
   <h2>How buying works</h2>
   <ol class="steps">
     <li><b>Tap Buy</b>Pay on a secure payment page with {PAY_METHODS}.</li>
-    <li><b>Get your download page</b>After paying, you go straight to the page with your book. Bookmark it to download again later.</li>
+    <li>{STEP_GET}</li>
     <li><b>Read together</b>Download the PDF or EPUB, open it on your phone or tablet, and read it with your child.</li>
   </ol>
 </div></section>
@@ -278,7 +289,7 @@ def index():
   <h2>Help</h2>
   <div class="help-grid">
     <div><h3>Didn’t get your book?</h3>
-      <p>If the download page didn’t open after you paid, send your payment receipt to <a href="https://instagram.com/{IG}">@{IG}</a> on Instagram or to <a href="mailto:{EMAIL}">{EMAIL}</a>, and we’ll send your book.</p></div>
+      <p>{HELP_GET} your payment receipt to <a href="https://instagram.com/{IG}">@{IG}</a> on Instagram or to <a href="mailto:{EMAIL}">{EMAIL}</a>, and we’ll send your book.</p></div>
     <div><h3>File won’t open?</h3>
       <p>Try the PDF first: it opens on every device. If it still won’t open, message us and we’ll help.</p></div>
     <div><h3>Refunds</h3>

@@ -42,14 +42,22 @@ def POLICIES(S):
 <p>Approved refunds are paid back to your original payment method within 7 working days. Your bank may take a few more days to show it.</p>
 """
 
+    if S.get("gateway") == "toyyibpay":
+        arrival = f"""<p>Your download link is emailed to you as soon as your payment is successful. It comes from toyyibPay (no-reply@toyyibpay.com) and goes to the email address you entered when paying, so please check that address carefully.</p>
+<p>Please keep the email so you can download your book again later, for example on a new phone.</p>
+<h2>If your book doesn't arrive</h2>
+<p>If you don't see the email within a few minutes, look in your spam or junk folder. If it isn't there, {contact} with your payment receipt. We'll send your download link, usually within 24 hours.</p>"""
+    else:
+        arrival = f"""<p>Delivery is immediate. As soon as your payment is successful, you are taken to your download page, where you can open and download your book. The payment gateway also emails your receipt to the email address you entered.</p>
+<p>Please bookmark the download page so you can download your book again later, for example on a new phone.</p>
+<h2>If your book doesn't arrive</h2>
+<p>If the download page didn't open after you paid, or you closed it by mistake, {contact} with your payment receipt. We'll send your download link, usually within 24 hours.</p>"""
+
     delivery = f"""
 <h2>Digital delivery only</h2>
 <p>All our products are ebooks (PDF and EPUB). There is no shipping, no postage charge and nothing is sent by post.</p>
 <h2>When you get your book</h2>
-<p>Delivery is immediate. As soon as your payment is successful, you are taken to your download page, where you can open and download your book. The payment gateway also emails your receipt to the email address you entered.</p>
-<p>Please bookmark the download page so you can download your book again later, for example on a new phone.</p>
-<h2>If your book doesn't arrive</h2>
-<p>If the download page didn't open after you paid, or you closed it by mistake, {contact} with your payment receipt. We'll send your download link, usually within 24 hours.</p>
+{arrival}
 """
 
     privacy = f"""
